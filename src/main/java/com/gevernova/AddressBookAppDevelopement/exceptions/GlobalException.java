@@ -1,4 +1,13 @@
 package com.gevernova.AddressBookAppDevelopement.exceptions;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-public class GlobalException {
+@RestControllerAdvice
+public class GlobalException{
+    @ExceptionHandler(IdNotFound.class)
+    public ResponseEntity<String> handleIdNotFoundException(IdNotFound ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+    }
 }
