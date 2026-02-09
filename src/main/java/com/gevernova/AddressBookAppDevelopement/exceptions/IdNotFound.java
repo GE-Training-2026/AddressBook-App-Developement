@@ -1,4 +1,7 @@
 package com.gevernova.AddressBookAppDevelopement.exceptions;
 
-public class IdNotFound {
+public class IdNotFound extends RuntimeException{
+    public IdNotFound(String message) {
+        super(message);
+    }
 }
