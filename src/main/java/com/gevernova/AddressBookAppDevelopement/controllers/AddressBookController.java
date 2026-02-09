@@ -1,0 +1,71 @@
+package com.gevernova.AddressBookAppDevelopement.controllers;
+
+
+import com.gevernova.AddressBookApp.DTO.AddressBookDTO;
+import com.gevernova.AddressBookApp.Services.AddressBookService;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+/**
+ * REST Controller
+ * Handles HTTP requests
+ */
+@RestController
+@RequestMapping("/api/addressbook")
+public class AddressBookController {
+
+    /**
+     * Injecting Service dependency
+     */
+    @Autowired
+    private AddressBookService service;
+
+    /**
+     * Create new contact
+     */
+    @PostMapping
+    public ResponseEntity<String> addContact(@Valid @RequestBody AddressBookDTO dto) {
+        String savedContact = service.addContact(dto);
+        return ResponseEntity.ok(savedContact);
+    }
+
+    /**
+     * Get all contacts
+     */
+    @GetMapping
+    public ResponseEntity<List<AddressBookDTO>> getAllContacts() {
+        return ResponseEntity.ok(service.getAllContacts());
+    }
+
+    /**
+     * Get contact by ID
+     */
+    @GetMapping("/{id}")
+    public ResponseEntity<AddressBookDTO> getContactById(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getContactById(id));
+    }
+
+    /**
+     * Update contact by ID
+     */
+    @PutMapping("/{id}")
+    public ResponseEntity<String> updateContact(
+            @PathVariable Long id,
+            @Valid @RequestBody AddressBookDTO dto) {
+
+        return ResponseEntity.ok(service.updateContact(id, dto));
+    }
+
+    /**
+     * Delete contact by ID
+     */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteContact(@PathVariable Long id) {
+        service.deleteContact(id);
+        return ResponseEntity.ok("Contact deleted successfully");
+    }
+}
